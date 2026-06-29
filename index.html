@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalkWithTuka — Talk smarter. Learn faster.</title>
+  <meta name="description" content="Монголчуудад AI болон дэлхийн хэлийг хамгийн практик, хялбар аргаар заах анхдагч платформ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ─────────────────────────────────────────── */
+    :root {
+      --navy:   #081120;
+      --navy-2: #0d1a2e;
+      --navy-3: #112240;
+      --blue:   #1A68FF;
+      --blue-hover: #1456e0;
+      --sky:    #4FC3F7;
+      --coral:  #FF6B35;
+      --white:  #F8FAFF;
+      --gray:   #8A9680;
+      --light:  #E8EDF8;
+      --text-muted: rgba(248,250,255,0.6);
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Layout helpers ────────────────────────────────────────── */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 96px 0; }
+    .section--sm { padding: 64px 0; }
+
+    /* ── Typography ────────────────────────────────────────────── */
+    h1,h2,h3,h4 { font-family: var(--font-display); line-height: 1.15; }
+    h1 { font-size: clamp(40px, 5.5vw, 64px); font-weight: 700; }
+    h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; }
+    h3 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; }
+    p  { line-height: 1.7; }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+    .text-muted { color: var(--text-muted); }
+    .text-blue  { color: var(--blue); }
+    .text-sky   { color: var(--sky); }
+    .text-coral { color: var(--coral); }
+
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 24px rgba(26,104,255,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 8px 32px rgba(26,104,255,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(248,250,255,0.25);
+    }
+    .btn-outline:hover {
+      border-color: rgba(248,250,255,0.6);
+      background: rgba(248,250,255,0.06);
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+    }
+    .btn-coral:hover {
+      background: #e85e2c;
+      box-shadow: 0 8px 28px rgba(255,107,53,0.5);
+    }
+
+    /* ── Badge ─────────────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(26,104,255,0.15);
+      border: 1px solid rgba(26,104,255,0.35);
+      color: var(--sky);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--sky);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ── Navbar ────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(8,17,32,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(248,250,255,0.06);
+    }
+    .navbar__inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 24px; height: 24px; }
+    .logo-wordmark {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .logo-wordmark span { color: var(--blue); }
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .navbar__nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .navbar__nav a:hover { color: var(--white); }
+    .navbar__cta { display: flex; align-items: center; gap: 12px; }
+    .navbar__menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--white);
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Signature element: radial glow in top-right */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,104,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(79,195,247,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero__inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero__left { position: relative; z-index: 1; }
+    .hero__badge { margin-bottom: 24px; }
+    .hero__heading {
+      margin-bottom: 24px;
+      line-height: 1.08;
+    }
+    .hero__heading em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .hero__heading .highlight-coral {
+      color: var(--coral);
+    }
+    .hero__sub-mn {
+      font-size: 20px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .hero__desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+    .hero__actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero__stats {
+      display: flex;
+      gap: 40px;
+    }
+    .stat__num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(248,250,255,0.12);
+    }
+
+    /* ── Chat widget (signature element) ───────────────────────── */
+    .hero__right { position: relative; z-index: 1; }
+    .chat-widget {
+      background: var(--navy-2);
+      border: 1px solid rgba(248,250,255,0.08);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(26,104,255,0.12);
+    }
+    .chat-widget__header {
+      background: var(--navy-3);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(248,250,255,0.06);
+    }
+    .chat-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .chat-widget__header-info { flex: 1; }
+    .chat-widget__header-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .chat-widget__header-status {
+      font-size: 12px;
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+    .chat-widget__header-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+    .chat-widget__body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 340px;
+    }
+    .chat-bubble {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .chat-bubble.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .chat-bubble--user {
+      background: var(--blue);
+      color: var(--white);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bubble--ai {
+      background: var(--navy-3);
+      color: var(--white);
+      border: 1px solid rgba(248,250,255,0.08);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble__sender {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sky);
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+    }
+    .chat-bubble__word {
+      display: inline;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+    .chat-bubble__word.shown { opacity: 1; }
+    .typing-indicator {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--navy-3);
+      border: 1px solid rgba(248,250,255,0.08);
+      border-radius: var(--radius-md);
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .typing-indicator.visible { opacity: 1; }
+    .typing-dot {
+      width: 7px; height: 7px;
+      background: var(--sky);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+      30%          { transform: translateY(-5px); opacity: 1; }
+    }
+    .chat-widget__input {
+      padding: 16px 24px;
+      border-top: 1px solid rgba(248,250,255,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .chat-input-field {
+      flex: 1;
+      background: var(--navy-3);
+      border: 1px solid rgba(248,250,255,0.1);
+      border-radius: 100px;
+      padding: 10px 18px;
+      font-size: 14px;
+      color: var(--white);
+      font-family: var(--font-body);
+      outline: none;
+    }
+    .chat-input-field::placeholder { color: rgba(248,250,255,0.3); }
+    .chat-send-btn {
+      width: 38px; height: 38px;
+      background: var(--blue);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .chat-send-btn:hover { background: var(--blue-hover); transform: scale(1.05); }
+    .chat-send-btn svg { width: 16px; height: 16px; color: #fff; }
+
+    /* Language pill tags */
+    .lang-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(79,195,247,0.12);
+      border: 1px solid rgba(79,195,247,0.25);
+      color: var(--sky);
+    }
+
+    /* ── Why section (problem/solution) ───────────────────────── */
+    .why {
+      background: var(--navy-2);
+      border-top: 1px solid rgba(248,250,255,0.05);
+      border-bottom: 1px solid rgba(248,250,255,0.05);
+    }
+    .why__header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+    .why__header .eyebrow { margin-bottom: 16px; }
+    .why__header h2 { margin-bottom: 16px; }
+    .why__header p { color: var(--text-muted); font-size: 17px; }
+    .why__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .why__col {
+      padding: 48px;
+      background: var(--navy);
+    }
+    .why__col--bad  { background: rgba(255,107,53,0.04); }
+    .why__col--good { background: rgba(26,104,255,0.06); }
+    .why__col-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .why__col--bad  .why__col-label { color: #ff6b6b; }
+    .why__col--good .why__col-label { color: var(--sky); }
+    .why__list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .why__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .why__list li .icon { flex-shrink: 0; margin-top: 1px; font-size: 17px; }
+    .why__col--good .why__list li { color: var(--white); }
+
+    /* ── Pillars (Talk / With / Tuka) ─────────────────────────── */
+    .pillars__header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+    .pillars__header .eyebrow { margin-bottom: 16px; }
+    .pillars__header h2 { margin-bottom: 16px; }
+    .pillars__header p { color: var(--text-muted); font-size: 17px; }
+    .pillars__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pillar-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(248,250,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .pillar-card:hover {
+      border-color: rgba(26,104,255,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.4), 0 0 0 1px rgba(26,104,255,0.15);
+    }
+    .pillar-card__icon {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 24px;
+    }
+    .pillar-card__icon--blue  { background: rgba(26,104,255,0.15); }
+    .pillar-card__icon--sky   { background: rgba(79,195,247,0.15); }
+    .pillar-card__icon--coral { background: rgba(255,107,53,0.15); }
+    .pillar-card__word {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pillar-card--blue  .pillar-card__word { color: var(--blue); }
+    .pillar-card--sky   .pillar-card__word { color: var(--sky); }
+    .pillar-card--coral .pillar-card__word { color: var(--coral); }
+    .pillar-card h3 { margin-bottom: 12px; font-size: 22px; }
+    .pillar-card p  { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── Features bento grid ───────────────────────────────────── */
+    .features { background: var(--navy-2); }
+    .features__header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 64px;
+    }
+    .features__header .eyebrow { margin-bottom: 16px; }
+    .features__header h2 { margin-bottom: 16px; }
+    .features__header p { color: var(--text-muted); font-size: 17px; }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--navy);
+      border: 1px solid rgba(248,250,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      transition: border-color 0.25s, transform 0.22s;
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-card:hover {
+      border-color: rgba(26,104,255,0.3);
+      transform: translateY(-3px);
+    }
+    .bento-card--a { grid-column: span 7; }
+    .bento-card--b { grid-column: span 5; }
+    .bento-card--c { grid-column: span 4; }
+    .bento-card--d { grid-column: span 4; }
+    .bento-card--e { grid-column: span 4; }
+    .bento-card__icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .bento-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .bento-card p  { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .bento-card__glow {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .bento-card--a .bento-card__glow { background: radial-gradient(circle, rgba(26,104,255,0.12) 0%, transparent 70%); }
+    .bento-card--b .bento-card__glow { background: radial-gradient(circle, rgba(79,195,247,0.1) 0%, transparent 70%); }
+    /* Mini progress bars */
+    .progress-bars { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .progress-item { display: flex; align-items: center; gap: 12px; }
+    .progress-item__lang { font-size: 13px; font-weight: 500; min-width: 70px; color: var(--text-muted); }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(248,250,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1s ease 0.5s;
+    }
+    .progress-fill.animated { transform: scaleX(1); }
+    .progress-item__pct { font-size: 13px; font-weight: 600; color: var(--sky); min-width: 36px; text-align: right; }
+
+    /* ── How it works ──────────────────────────────────────────── */
+    .steps__header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 72px;
+    }
+    .steps__header .eyebrow { margin-bottom: 16px; }
+    .steps__header h2 { margin-bottom: 16px; }
+    .steps__header p { color: var(--text-muted); font-size: 17px; }
+    .steps__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps__grid::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: calc(16.66% + 28px);
+      right: calc(16.66% + 28px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--sky), var(--blue));
+      opacity: 0.3;
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .step__num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 auto 28px;
+      position: relative;
+    }
+    .step:nth-child(1) .step__num { background: rgba(26,104,255,0.2); border: 2px solid rgba(26,104,255,0.5); color: var(--blue); }
+    .step:nth-child(2) .step__num { background: rgba(79,195,247,0.15); border: 2px solid rgba(79,195,247,0.4); color: var(--sky); }
+    .step:nth-child(3) .step__num { background: rgba(255,107,53,0.15); border: 2px solid rgba(255,107,53,0.4); color: var(--coral); }
+    .step h3 { font-size: 20px; margin-bottom: 12px; }
+    .step p  { font-size: 15px; color: var(--text-muted); max-width: 260px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── Promise / CTA ─────────────────────────────────────────── */
+    .promise {
+      background: linear-gradient(135deg, var(--navy-3) 0%, var(--navy-2) 100%);
+      border-top: 1px solid rgba(248,250,255,0.06);
+      border-bottom: 1px solid rgba(248,250,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .promise::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(26,104,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .promise__inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .promise__quote {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 48px;
+      color: var(--white);
+    }
+    .promise__quote em {
+      font-style: normal;
+      color: var(--sky);
+    }
+    .promise__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Testimonials ──────────────────────────────────────────── */
+    .testimonials__header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 56px;
+    }
+    .testimonials__header .eyebrow { margin-bottom: 16px; }
+    .testimonials__header h2 { margin-bottom: 12px; }
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .testi-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(248,250,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: border-color 0.25s, transform 0.22s;
+    }
+    .testi-card:hover { border-color: rgba(26,104,255,0.3); transform: translateY(-3px); }
+    .testi-card__stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .testi-card__text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .testi-card__author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .testi-card__author-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .testi-card__author-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    .footer {
+      border-top: 1px solid rgba(248,250,255,0.06);
+      padding: 56px 24px 40px;
+    }
+    .footer__inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer__brand p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+    .footer__social {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(248,250,255,0.06);
+      border: 1px solid rgba(248,250,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .social-link:hover { background: rgba(26,104,255,0.15); border-color: rgba(26,104,255,0.4); transform: translateY(-2px); }
+    .footer__col h4 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer__col ul li a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .footer__col ul li a:hover { color: var(--white); }
+    .footer__bottom {
+      padding-top: 32px;
+      border-top: 1px solid rgba(248,250,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer__copy {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer__links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer__links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .footer__links a:hover { color: var(--white); }
+
+    /* ── Mobile menu ───────────────────────────────────────────── */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .mobile-menu__close {
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      padding: 4px;
+    }
+    .mobile-menu__nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+    .mobile-menu__nav li a {
+      display: block;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(248,250,255,0.06);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .mobile-menu__nav li a:hover { color: var(--white); }
+    .mobile-menu__cta { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+    .mobile-menu__cta .btn { justify-content: center; }
+
+    /* ── Scroll-triggered fade-up ──────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .bento-card--a { grid-column: span 12; }
+      .bento-card--b { grid-column: span 12; }
+      .bento-card--c,.bento-card--d,.bento-card--e { grid-column: span 4; }
+      .footer__top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .navbar__nav { display: none; }
+      .navbar__cta  { display: none; }
+      .navbar__menu-btn { display: flex; }
+      .hero { padding: 100px 24px 64px; }
+      .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero__stats { gap: 24px; }
+      /* chat widget compact on mobile */
+      .chat-widget__body { min-height: 260px; }
+      .hero__heading { font-size: clamp(36px, 9vw, 52px); }
+      .why__grid { grid-template-columns: 1fr; }
+      .pillars__grid { grid-template-columns: 1fr; }
+      .bento-card--c,.bento-card--d,.bento-card--e { grid-column: span 12; }
+      .steps__grid { grid-template-columns: 1fr; gap: 48px; }
+      .steps__grid::before { display: none; }
+      .testimonials__grid { grid-template-columns: 1fr; }
+      .footer__top { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { justify-content: center; }
+      .hero__stats { gap: 16px; }
+      .stat__num { font-size: 22px; }
+      .promise__actions { flex-direction: column; }
+      .promise__actions .btn { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar" aria-label="Үндсэн навигаци">
+  <div class="navbar__inner">
+    <a class="navbar__logo" href="#" aria-label="TalkWithTuka нүүр хуудас">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <circle cx="9" cy="10" r="1" fill="white" stroke="none"/>
+          <circle cx="12" cy="10" r="1" fill="white" stroke="none"/>
+          <circle cx="15" cy="10" r="1" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-wordmark">Talk<span>With</span>Tuka</div>
+        <div class="logo-sub">AI · Language · Learning</div>
+      </div>
+    </a>
+
+    <ul class="navbar__nav">
+      <li><a href="#why">Яагаад</a></li>
+      <li><a href="#features">Боломжууд</a></li>
+      <li><a href="#how">Хэрхэн</a></li>
+      <li><a href="#testimonials">Санал хүсэлт</a></li>
+    </ul>
+
+    <div class="navbar__cta">
+      <a href="#" class="btn btn-outline" style="padding:10px 22px; font-size:14px;">Нэвтрэх</a>
+      <a href="#" class="btn btn-primary" style="padding:10px 22px; font-size:14px;">Үнэгүй эхлэх</a>
+    </div>
+
+    <button class="navbar__menu-btn" id="menuBtn" aria-label="Цэс нээх" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Mobile menu ────────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Мобайл цэс" aria-modal="true">
+  <div class="mobile-menu__header">
+    <a class="navbar__logo" href="#" style="text-decoration:none;">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <circle cx="9" cy="10" r="1" fill="white" stroke="none"/>
+          <circle cx="12" cy="10" r="1" fill="white" stroke="none"/>
+          <circle cx="15" cy="10" r="1" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-wordmark">Talk<span>With</span>Tuka</div>
+      </div>
+    </a>
+    <button class="mobile-menu__close" id="menuClose" aria-label="Цэс хаах">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <ul class="mobile-menu__nav">
+    <li><a href="#why" onclick="closeMenu()">Яагаад TalkWithTuka</a></li>
+    <li><a href="#features" onclick="closeMenu()">Боломжууд</a></li>
+    <li><a href="#how" onclick="closeMenu()">Хэрхэн ажилладаг</a></li>
+    <li><a href="#testimonials" onclick="closeMenu()">Санал хүсэлт</a></li>
+  </ul>
+  <div class="mobile-menu__cta">
+    <a href="#" class="btn btn-outline">Нэвтрэх</a>
+    <a href="#" class="btn btn-primary">Үнэгүй эхлэх →</a>
+  </div>
+</div>
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<main>
+<section class="hero" aria-label="Нүүр хуудас">
+  <div class="hero__inner">
+    <div class="hero__left">
+      <div class="hero__badge">
+        <span class="badge"><span class="badge-dot" aria-hidden="true"></span>2025-д нэвтэрсэн · Монголын #1 AI хэлний платформ</span>
+      </div>
+
+      <h1 class="hero__heading">
+        Talk <em>smarter</em>.<br>
+        Learn <span class="highlight-coral">faster</span>.
+      </h1>
+      <p class="hero__sub-mn">Ухаалгаар яри. Хурдан сур.</p>
+      <p class="hero__desc">
+        Зөвхөн контент бус, яриа. Зөвхөн мэдлэг биш — хамтын аялал.
+        TalkWithTuka нь Монголчуудад AI болон дэлхийн хэлийг хамгийн практик,
+        хялбар аргаар заах анхдагч платформ юм.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#" class="btn btn-primary">
+          Үнэгүй эхлэх
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how" class="btn btn-outline">Хэрхэн ажилладаг вэ</a>
+      </div>
+
+      <div class="hero__stats" role="list" aria-label="Статистик">
+        <div role="listitem">
+          <div class="stat__num">10K+</div>
+          <div class="stat__label">Идэвхтэй суралцагч</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div role="listitem">
+          <div class="stat__num">95%</div>
+          <div class="stat__label">Амжилтын хувь</div>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div role="listitem">
+          <div class="stat__num">3x</div>
+          <div class="stat__label">Хурдан суралцах</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature element: live AI conversation widget -->
+    <div class="hero__right" aria-label="AI яриа жишээ">
+      <div class="chat-widget">
+        <div class="chat-widget__header">
+          <div class="chat-avatar" aria-hidden="true">🤖</div>
+          <div class="chat-widget__header-info">
+            <div class="chat-widget__header-name">Tuka AI</div>
+            <div class="chat-widget__header-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Идэвхтэй · Бэлэн байна
+            </div>
+          </div>
+          <div class="chat-widget__header-meta">
+            <span class="lang-tag">🇬🇧 EN</span>
+          </div>
+        </div>
+
+        <div class="chat-widget__body" id="chatBody">
+          <!-- Bubbles injected by JS -->
+        </div>
+
+        <div class="chat-widget__input">
+          <input class="chat-input-field" type="text" placeholder="Англиар бичих..." aria-label="Мессеж бичих" readonly />
+          <button class="chat-send-btn" aria-label="Илгээх">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Why TalkWithTuka ────────────────────────────────────────── -->
+<section class="why section" id="why" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="why__header fade-up">
+      <p class="eyebrow">Яагаад өөр вэ</p>
+      <h2 id="why-heading">Бусад платформоос юугаараа ялгаатай вэ?</h2>
+      <p>Ихэнх платформ зөвхөн контент өгдөг. Бид харилцаа, практик хэрэглээ, хамт олны аяллыг санал болгодог.</p>
+    </div>
+
+    <div class="why__grid fade-up">
+      <div class="why__col why__col--bad">
+        <div class="why__col-label">
+          <span aria-hidden="true">✗</span> Бусад платформ
+        </div>
+        <ul class="why__list">
+          <li><span class="icon" aria-hidden="true">✗</span> Зөвхөн онолын лекц</li>
+          <li><span class="icon" aria-hidden="true">✗</span> Хүйтэн, зайлшгүйсэн корпорат хэлбэр</li>
+          <li><span class="icon" aria-hidden="true">✗</span> Зөвхөн нэг хэл, нэг садаа</li>
+          <li><span class="icon" aria-hidden="true">✗</span> Хэрэглэгчийг дагасан контент</li>
+        </ul>
+      </div>
+      <div class="why__col why__col--good">
+        <div class="why__col-label">
+          <span aria-hidden="true">✓</span> TalkWithTuka
+        </div>
+        <ul class="why__list">
+          <li><span class="icon" aria-hidden="true">✓</span> Практик, яр дунд суурилсан</li>
+          <li><span class="icon" aria-hidden="true">✓</span> AI + хэл суруулах нэгтгэл</li>
+          <li><span class="icon" aria-hidden="true">✓</span> Монголчуудад ойр, дотно</li>
+          <li><span class="icon" aria-hidden="true">✓</span> Дэлхийтэй холбогдох гүүр</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Three pillars ──────────────────────────────────────────── -->
+<section class="section" id="pillars" aria-labelledby="pillars-heading">
+  <div class="container">
+    <div class="pillars__header fade-up">
+      <p class="eyebrow">Брэндийн үзэл баримтлал</p>
+      <h2 id="pillars-heading">"Talk" + "With" + "Tuka"</h2>
+      <p>Гурван үгэн дотор бүхэл гүн ухаан нуугдана — харилца, хамтдаа, найдвартай багштайгаа.</p>
+    </div>
+
+    <div class="pillars__grid">
+      <div class="pillar-card pillar-card--blue fade-up">
+        <div class="pillar-card__icon pillar-card__icon--blue" aria-hidden="true">💬</div>
+        <div class="pillar-card__word">Talk</div>
+        <h3>Харилцаа, практик хэрэглээ</h3>
+        <p>Онол биш, бодит яриа. Өдөр тутмын нөхцөл байдалд ашиглаж болох, амьд хэлийг эзэмшинэ.</p>
+      </div>
+
+      <div class="pillar-card pillar-card--sky fade-up fade-up-delay-1">
+        <div class="pillar-card__icon pillar-card__icon--sky" aria-hidden="true">🤝</div>
+        <div class="pillar-card__word">With</div>
+        <h3>Хамт сурах, нэгдсэн аялал</h3>
+        <p>Ганцаараа биш — хамт олон, AI, менторуудтайгаа хамт сурах нэгдсэн тогтолцоо.</p>
+      </div>
+
+      <div class="pillar-card pillar-card--coral fade-up fade-up-delay-2">
+        <div class="pillar-card__icon pillar-card__icon--coral" aria-hidden="true">🎓</div>
+        <div class="pillar-card__word">Tuka</div>
+        <h3>Найдвартай багш, AI маргаалтан</h3>
+        <p>Tuka бол таны хувийн AI багш. Таны түвшинд тохируулж, дэмжиж, урагшлуулна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features bento ─────────────────────────────────────────── -->
+<section class="features section" id="features" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="features__header fade-up">
+      <p class="eyebrow">Боломжууд</p>
+      <h2 id="features-heading">Чи зөвхөн мэдлэг авахгүй — ашиглах чадвар авна</h2>
+      <p>Бодит амьдрал дахь хэрэглээнд чиглэсэн, AI-д суурилсан суралцахуйн тогтолцоо.</p>
+    </div>
+
+    <div class="bento">
+      <div class="bento-card bento-card--a fade-up">
+        <div class="bento-card__glow" aria-hidden="true"></div>
+        <div class="bento-card__icon" aria-hidden="true">🧠</div>
+        <h3>AI-д суурилсан хувийн сургалт</h3>
+        <p>Tuka AI таны түвшин, сурах хурд, давуу талыг дүн шинжилгээ хийж, зөвхөн танд тохирсон агуулга, дасгалуудыг бэлтгэнэ. Ерөнхий хөтөлбөр биш — чиний замналтай сургалт.</p>
+        <div class="progress-bars" aria-label="Хэлний ахиц дэвшил">
+          <div class="progress-item">
+            <span class="progress-item__lang">Ярих</span>
+            <div class="progress-track"><div class="progress-fill" style="--w:0.82" data-width="0.82"></div></div>
+            <span class="progress-item__pct">82%</span>
+          </div>
+          <div class="progress-item">
+            <span class="progress-item__lang">Сонсох</span>
+            <div class="progress-track"><div class="progress-fill" style="--w:0.91" data-width="0.91"></div></div>
+            <span class="progress-item__pct">91%</span>
+          </div>
+          <div class="progress-item">
+            <span class="progress-item__lang">Унших</span>
+            <div class="progress-track"><div class="progress-fill" style="--w:0.75" data-width="0.75"></div></div>
+            <span class="progress-item__pct">75%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--b fade-up fade-up-delay-1">
+        <div class="bento-card__glow" aria-hidden="true"></div>
+        <div class="bento-card__icon" aria-hidden="true">🌍</div>
+        <h3>Олон хэлний дэмжлэг</h3>
+        <p>Англи, Хятад, Япон, Солонгос болон дэлхийн топ хэлнүүдийг сурах боломж. Монгол контекстоор тайлбарлана.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;" aria-label="Дэмжигдэх хэлнүүд">
+          <span class="lang-tag">🇬🇧 English</span>
+          <span class="lang-tag">🇨🇳 中文</span>
+          <span class="lang-tag">🇯🇵 日本語</span>
+          <span class="lang-tag">🇰🇷 한국어</span>
+          <span class="lang-tag">🇪🇸 Español</span>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--c fade-up">
+        <div class="bento-card__icon" aria-hidden="true">🎯</div>
+        <h3>Бодит жишээ дасгал</h3>
+        <p>Ажлын ярилцлага, аялал, бизнес харилцаа — бодит нөхцөл байдалд суурилсан дасгалууд.</p>
+      </div>
+
+      <div class="bento-card bento-card--d fade-up fade-up-delay-1">
+        <div class="bento-card__icon" aria-hidden="true">👥</div>
+        <h3>Хамт олны хүч</h3>
+        <p>Ижил зорилготой суралцагчидтай холбогдож, дэмжиж, хамтдаа урагшил.</p>
+      </div>
+
+      <div class="bento-card bento-card--e fade-up fade-up-delay-2">
+        <div class="bento-card__icon" aria-hidden="true">📊</div>
+        <h3>Ахиц дэвшлийн хяналт</h3>
+        <p>Бодит цагийн статистик, дэвшлийн мэдэгдэл, хүч чадлын талбайн дүн шинжилгээ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it works ───────────────────────────────────────────── -->
+<section class="section" id="how" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="steps__header fade-up">
+      <p class="eyebrow">Хэрхэн ажилладаг</p>
+      <h2 id="how-heading">3 алхамд л хангалттай</h2>
+      <p>Төвөгтэй биш, энгийн. Эхлэх л хэрэгтэй — Tuka бусдыг нь хийнэ.</p>
+    </div>
+
+    <div class="steps__grid">
+      <div class="step fade-up">
+        <div class="step__num" aria-hidden="true">1</div>
+        <h3>Бүртгүүлж, түвшин тогтоо</h3>
+        <p>Хурдан бүртгэл + Tuka таны одоогийн түвшинг оношилно. 3 минут хангалттай.</p>
+      </div>
+      <div class="step fade-up fade-up-delay-1">
+        <div class="step__num" aria-hidden="true">2</div>
+        <h3>Tuka-тайгаа ярьж эхэл</h3>
+        <p>AI багштайгаа хэл дадлага хий. Алдаагаа засуулж, шинэ үгс сур. Өдөрт 15 минут хангалттай.</p>
+      </div>
+      <div class="step fade-up fade-up-delay-2">
+        <div class="step__num" aria-hidden="true">3</div>
+        <h3>Ахиц дэвшлээ хар, хамт олонтойгоо ойр бай</h3>
+        <p>Тогтмол ахиц дэвшлийн тайлан, хамт олны дэмжлэг, шинэ зорилго тавь.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ───────────────────────────────────────────── -->
+<section class="section" id="testimonials" style="background:var(--navy-2);" aria-labelledby="testi-heading">
+  <div class="container">
+    <div class="testimonials__header fade-up">
+      <p class="eyebrow">Хэрэглэгчдийн санал</p>
+      <h2 id="testi-heading">Тэд ч тийм л хэлсэн</h2>
+    </div>
+
+    <div class="testimonials__grid">
+      <div class="testi-card fade-up">
+        <div class="testi-card__stars" aria-label="5 оноо">⭐⭐⭐⭐⭐</div>
+        <p class="testi-card__text">"Tuka-тай ярихад ичимхий байснаа мартчихлаа. Одоо ажлын ярилцлагандаа Англиар итгэлтэй ярьдаг болсон. 3 сард ийм өөрчлөлт гарна гэж бодоогүй байсан."</p>
+        <div class="testi-card__author">
+          <div class="testi-avatar" style="background:rgba(26,104,255,0.2);" aria-hidden="true">👩</div>
+          <div>
+            <div class="testi-card__author-name">Дэлгэрмаа Б.</div>
+            <div class="testi-card__author-meta">Маркетингийн менежер · Улаанбаатар</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-up fade-up-delay-1">
+        <div class="testi-card__stars" aria-label="5 оноо">⭐⭐⭐⭐⭐</div>
+        <p class="testi-card__text">"Өмнө нь олон апп туршсан ч хэн ч Монголоор тайлбарлаагүй. TalkWithTuka дээр Монгол контекстоор ойлгуулдаг нь хамгийн том давуу тал."</p>
+        <div class="testi-card__author">
+          <div class="testi-avatar" style="background:rgba(79,195,247,0.2);" aria-hidden="true">👨</div>
+          <div>
+            <div class="testi-card__author-name">Ганбаатар О.</div>
+            <div class="testi-card__author-meta">Программист · Дархан</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-up fade-up-delay-2">
+        <div class="testi-card__stars" aria-label="5 оноо">⭐⭐⭐⭐⭐</div>
+        <p class="testi-card__text">"Хамт олны мэдрэмж маш гайхалтай. Ганцаараа суралцаж байгаа юм шиг биш, хамт аялж байгаа юм шиг мэдрэмж. Tuka үнэхээр найдвартай 'багш'."</p>
+        <div class="testi-card__author">
+          <div class="testi-avatar" style="background:rgba(255,107,53,0.2);" aria-hidden="true">👩</div>
+          <div>
+            <div class="testi-card__author-name">Солонго Д.</div>
+            <div class="testi-card__author-meta">Оюутан · МУИС</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Promise / CTA ──────────────────────────────────────────── -->
+<section class="promise section" aria-labelledby="promise-heading">
+  <div class="container">
+    <div class="promise__inner fade-up">
+      <p class="eyebrow" style="text-align:center;margin-bottom:24px;">Брэндийн амлалт</p>
+      <p class="promise__quote" id="promise-heading">
+        "Чи зөвхөн мэдлэг авахгүй —<br>
+        <em>ашиглах чадвар авна.</em>"
+      </p>
+      <div class="promise__actions">
+        <a href="#" class="btn btn-primary" style="font-size:16px;padding:16px 36px;">
+          Өнөөдөр эхлэх — Үнэгүй
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn btn-outline" style="font-size:16px;padding:16px 36px;">talkwithtuka.com →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="footer" aria-label="Хөл хэсэг">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="navbar__logo" href="#" style="text-decoration:none;">
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <circle cx="9" cy="10" r="1" fill="white" stroke="none"/>
+              <circle cx="12" cy="10" r="1" fill="white" stroke="none"/>
+              <circle cx="15" cy="10" r="1" fill="white" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-wordmark">Talk<span>With</span>Tuka</div>
+            <div class="logo-sub">AI · Language · Learning</div>
+          </div>
+        </a>
+        <p>Монголчуудад AI болон дэлхийн хэлийг хамгийн практик, хялбар аргаар заах анхдагч платформ.</p>
+        <div class="footer__social" aria-label="Сошиал медиа">
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="social-link" aria-label="Facebook">💬</a>
+          <a href="#" class="social-link" aria-label="Twitter/X">🐦</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Платформ</h4>
+        <ul>
+          <li><a href="#">Нүүр хуудас</a></li>
+          <li><a href="#">Боломжууд</a></li>
+          <li><a href="#">Үнэ тариф</a></li>
+          <li><a href="#">Сошиал Скул</a></li>
+          <li><a href="#">Аппликейшн</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Суралцах</h4>
+        <ul>
+          <li><a href="#">Англи хэл</a></li>
+          <li><a href="#">Хятад хэл</a></li>
+          <li><a href="#">Япон хэл</a></li>
+          <li><a href="#">Солонгос хэл</a></li>
+          <li><a href="#">Бусад хэлнүүд</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Компани</h4>
+        <ul>
+          <li><a href="#">Бидний тухай</a></li>
+          <li><a href="#">Хамт олон</a></li>
+          <li><a href="#">Холбоо барих</a></li>
+          <li><a href="#">Нууцлалын бодлого</a></li>
+          <li><a href="#">Үйлчилгээний нөхцөл</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 TalkWithTuka. Бүх эрх хуулиар хамгаалагдсан.</p>
+      <div class="footer__links">
+        <a href="#">talkwithtuka.com</a>
+        <a href="#">@talkwithtuka</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Navbar scroll ────────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ── Mobile menu ──────────────────────────────────────────── */
+  const menuBtn   = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ── Scroll-triggered fade-up ─────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── Progress bars ────────────────────────────────────────── */
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.progress-fill').forEach(fill => {
+          fill.classList.add('animated');
+          const w = fill.dataset.width;
+          fill.style.transform = `scaleX(${w})`;
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.bento-card--a').forEach(el => barObserver.observe(el));
+
+  /* ── Chat animation ───────────────────────────────────────── */
+  const chatBody = document.getElementById('chatBody');
+
+  const conversation = [
+    { role: 'user',  text: 'Tuka, how do I say "I am looking for a job" in English naturally?' },
+    { role: 'ai',    text: '💡 Great question! Here are 3 natural ways:\n\n① "I\'m job hunting right now."\n② "I\'m actively looking for new opportunities."\n③ "I\'m on the job market."\n\nThe most natural in interviews is ②. Shall we practice?' },
+    { role: 'user',  text: "Yes! I'm actively looking for new opportunities in marketing." },
+    { role: 'ai',    text: '🎉 Perfect! That sounds very professional. One small tip — you can add your specialty:\n\n"I\'m actively looking for new opportunities in digital marketing."\n\nYour English is improving fast! 🚀' },
+  ];
+
+  let msgIndex = 0;
+
+  function typeWords(el, text, cb) {
+    const words = text.split(/(\s+|\n)/);
+    let i = 0;
+    el.innerHTML = '';
+    function next() {
+      if (i >= words.length) { if (cb) cb(); return; }
+      const word = words[i++];
+      if (word === '\n') {
+        el.appendChild(document.createElement('br'));
+      } else {
+        const span = document.createElement('span');
+        span.className = 'chat-bubble__word';
+        span.textContent = word;
+        el.appendChild(span);
+        requestAnimationFrame(() => span.classList.add('shown'));
+      }
+      setTimeout(next, word.trim() ? 55 : 20);
+    }
+    next();
+  }
+
+  function addBubble(msg, cb) {
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble chat-bubble--${msg.role}`;
+
+    if (msg.role === 'ai') {
+      const sender = document.createElement('div');
+      sender.className = 'chat-bubble__sender';
+      sender.textContent = 'Tuka AI';
+      bubble.appendChild(sender);
+    }
+
+    const content = document.createElement('div');
+    bubble.appendChild(content);
+    chatBody.appendChild(bubble);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    requestAnimationFrame(() => {
+      bubble.classList.add('visible');
+      typeWords(content, msg.text, cb);
+    });
+  }
+
+  function showTyping(cb) {
+    const indicator = document.createElement('div');
+    indicator.className = 'typing-indicator';
+    indicator.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    chatBody.appendChild(indicator);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    requestAnimationFrame(() => indicator.classList.add('visible'));
+    setTimeout(() => {
+      indicator.remove();
+      cb();
+    }, 1400);
+  }
+
+  function runConversation() {
+    if (msgIndex >= conversation.length) {
+      // restart after pause
+      setTimeout(() => {
+        chatBody.innerHTML = '';
+        msgIndex = 0;
+        runConversation();
+      }, 4000);
+      return;
+    }
+
+    const msg = conversation[msgIndex++];
+
+    if (msg.role === 'user') {
+      addBubble(msg, () => setTimeout(runConversation, 800));
+    } else {
+      showTyping(() => addBubble(msg, () => setTimeout(runConversation, 1200)));
+    }
+  }
+
+  // Start chat after slight delay
+  setTimeout(runConversation, 1200);
+</script>
+</body>
+</html>
